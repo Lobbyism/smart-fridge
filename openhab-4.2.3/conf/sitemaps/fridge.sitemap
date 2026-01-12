@@ -1,0 +1,7 @@
+sitemap fridge label="Fridge Monitoring"
+{
+    Frame label="Fridge Temperature" {
+		Setpoint item=FridgeTemperature label="Temperature [%.1f °C]" minValue=-20 maxValue=20 step=0.5
+		Switch item=FridgeDoorState label="Fridge Door Status [%s]" icon="door"
+    }
+}

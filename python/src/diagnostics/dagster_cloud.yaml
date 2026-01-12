@@ -1,0 +1,4 @@
+locations:
+  - location_name: definitions
+    code_source:
+      module_name: definitions

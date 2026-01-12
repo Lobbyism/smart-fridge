@@ -1,0 +1,4 @@
+Number FridgeTemperature "Fridge Temperature [%.1f °C]" { channel="mqtt:topic:myBroker:FridgeMQTT:temperature" }
+String FridgeTemperatureJSON "Fridge Temperature JSON" { channel="mqtt:topic:myBroker:FridgeMQTT:temperatureJson" }
+Switch FridgeDoorState "Fridge Door Status [%s]" <door> { channel="zwave:device:cb434d51e2:node22:alarm_tamper" }
+String FridgeDoorStateJSON "Fridge Door State JSON" { channel="mqtt:topic:myBroker:FridgeMQTT:doorStateJSON" }

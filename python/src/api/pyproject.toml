@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project]
+name = "mqtt-kafka-mongo"
+version = "0.1.0"
+description = "Python project integrating MQTT, Kafka, and MongoDB"
+authors = [{name = "Your Name", email = "your.email@example.com"}]
+
+dependencies = [
+    "fastapi[standard]",
+    "uvicorn",
+    "pydantic",
+    "requests",
+    "python-dotenv",
+    "motor",
+    "pydantic-settings",
+    "google-cloud-vision",
+    "pytz"
+]

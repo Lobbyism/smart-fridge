@@ -1,0 +1,18 @@
+Bridge mqtt:broker:myBroker "MQTT Broker" [ host="localhost", port=1883 ] {
+	Thing topic FridgeMQTT "Fridge MQTT" {
+		Channels:
+			Type number : temperature "Fridge Temperature" [
+				stateTopic="fridge/sensor/temperature",
+				commandTopic="fridge/sensor/temperature"
+			]
+			Type string : temperatureJson "Fridge Temperature JSON" [
+                commandTopic="fridge/sensor/temperature/json"
+			]
+			Type contact : doorState "Fridge Door State" [
+			    stateTopic="fridge/sensor/door"
+			]
+			Type string : doorStateJSON "Fridge Door State JSON" [
+			    commandTopic="fridge/sensor/door/json"
+			]
+	}
+}

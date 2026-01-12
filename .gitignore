@@ -1,0 +1,32 @@
+_site
+.sass-cache
+.jekyll-metadata
+.vagrant
+node_modules
+project.pbxproj
+*.xcworkspacedata
+*.xcscmblueprint
+*.xcuserstate
+
+# Update process
+.external-resources
+
+# IntelliJ
+*.iml
+.idea
+
+#vscode
+openhab-4.2.2/.vscode
+
+# Built docs
+docs
+addons/integrations
+vuepress
+.DS_Store
+
+openhab-4.2.3/**
+!openhab-4.2.3/conf/
+!openhab-4.2.3/conf/**
+!openhab-4.2.3/LICENSE.TXT
+!openhab-4.2.3/start*.bat
+!openhab-4.2.3/start*.sh

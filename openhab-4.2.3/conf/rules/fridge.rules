@@ -1,0 +1,44 @@
+var Number sineWaveStep = 1
+var Boolean simulateTemperature = true
+rule "Initialize Fridge Temperature"
+when
+	System started
+then
+	FridgeTemperature.postUpdate(0)
+end
+rule "Simulate Temperature"
+when
+	Time cron "0/30 * * * * ?"
+then
+	if (!simulateTemperature) return
+	var amplitude = 2
+	val offset = 2
+	val radians = Math.toRadians(sineWaveStep.intValue)
+	val temperature = amplitude * Math.sin(radians) + offset
+	sineWaveStep = if (sineWaveStep.intValue + 10 >= 360)
+        	(sineWaveStep.intValue + 10 - 360)
+    	else
+        	(sineWaveStep.intValue + 10)
+	FridgeTemperature.postUpdate(temperature)
+	logInfo("FridgeTemperature", "Temperature updated to: " + temperature.toString)
+end
+rule "Send Fridge Temperature"
+when
+    Item FridgeTemperature changed
+then
+    val temperature = FridgeTemperature.state as Number
+    val timestamp = java.time.ZonedDateTime.now(java.time.ZoneId.of("America/Toronto"))
+                    .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+    val json = '{"sensor_type": "temperature", "temperature": ' + temperature.toString + ', "timestamp": "' + timestamp + '"}'
+    FridgeTemperatureJSON.sendCommand(json)
+end
+rule "Send Door State"
+when
+    Item FridgeDoorState changed
+then
+    val doorState = if (FridgeDoorState.state == ON) "ON" else "OFF"
+    val timestamp = java.time.ZonedDateTime.now(java.time.ZoneId.of("America/Toronto"))
+                    .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+    val json = '{"sensor_type": "door", "door_state": "' + doorState + '", "timestamp": "' + timestamp + '"}'
+    FridgeDoorStateJSON.sendCommand(json)
+end
